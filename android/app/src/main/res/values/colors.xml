@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_border">#E5E7EB</color>
+    <color name="widget_surface_subtle">#F3F4F6</color>
+    <color name="widget_text_primary">#111827</color>
+    <color name="widget_text_secondary">#6B7280</color>
+    <color name="widget_brand">#136F63</color>
+    <color name="widget_expense">#E05252</color>
+    <color name="widget_income">#0E9F6E</color>
+    <color name="widget_expense_bg">#1AE05252</color>
+    <color name="widget_income_bg">#1A0E9F6E</color>
+    <color name="ic_launcher_bg">#136F63</color>
+</resources>
