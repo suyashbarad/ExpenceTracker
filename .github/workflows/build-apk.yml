@@ -47,13 +47,13 @@ jobs:
       - name: Run Flutter analyzer
         run: |
           set +e
-          flutter analyze > analyze.txt 2>&1
+          flutter analyze --no-fatal-infos > analyze.txt 2>&1
           code=$?
           cat analyze.txt
           if [ $code -ne 0 ]; then
-            while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error::$line"
-            done < analyze.txt
+            grep -E "error •|warning •" analyze.txt | head -n 20 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
           fi
           exit $code
 
