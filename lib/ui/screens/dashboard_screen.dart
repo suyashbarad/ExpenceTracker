@@ -195,7 +195,8 @@ class DashboardScreen extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: state.recentTransactions.length,
-                  separatorBuilder: (_, __) => const Divider(indent: 68),
+                  separatorBuilder: (context, index) =>
+                      const Divider(indent: 68),
                   itemBuilder: (context, index) {
                     final tx = state.recentTransactions[index];
                     return TransactionTile(

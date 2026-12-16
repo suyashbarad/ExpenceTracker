@@ -39,7 +39,9 @@ class SettingsScreen extends StatelessWidget {
           ),
           action: SnackBarAction(
             label: 'Share',
-            onPressed: () => Share.shareXFiles([XFile(localCopy.path)]),
+            onPressed: () => SharePlus.instance.share(
+              ShareParams(files: [XFile(localCopy.path)]),
+            ),
           ),
         ),
       );
@@ -135,7 +137,9 @@ class SettingsScreen extends StatelessWidget {
           ),
           action: SnackBarAction(
             label: 'Share',
-            onPressed: () => Share.shareXFiles([XFile(csvFile.path)]),
+            onPressed: () => SharePlus.instance.share(
+              ShareParams(files: [XFile(csvFile.path)]),
+            ),
           ),
         ),
       );

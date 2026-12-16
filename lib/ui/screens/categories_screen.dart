@@ -173,7 +173,7 @@ class CategoriesScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.expenseCategories.length,
-              separatorBuilder: (_, __) => const Divider(indent: 64),
+              separatorBuilder: (context, index) => const Divider(indent: 64),
               itemBuilder: (context, index) {
                 final cat = state.expenseCategories[index];
                 return ListTile(
@@ -216,7 +216,7 @@ class CategoriesScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.incomeCategories.length,
-              separatorBuilder: (_, __) => const Divider(indent: 64),
+              separatorBuilder: (context, index) => const Divider(indent: 64),
               itemBuilder: (context, index) {
                 final cat = state.incomeCategories[index];
                 return ListTile(

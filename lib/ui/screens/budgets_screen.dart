@@ -281,7 +281,7 @@ class BudgetsScreen extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: unbudgetedCategories.length,
-                separatorBuilder: (_, __) => const Divider(indent: 64),
+                separatorBuilder: (context, index) => const Divider(indent: 64),
                 itemBuilder: (context, index) {
                   final cat = unbudgetedCategories[index];
                   final spent =
