@@ -60,13 +60,13 @@ jobs:
       - name: Run unit and widget tests
         run: |
           set +e
-          flutter test > test.txt 2>&1
+          flutter test --reporter expanded > test.txt 2>&1
           code=$?
           cat test.txt
           if [ $code -ne 0 ]; then
-            while IFS= read -r line; do
+            tail -n 40 test.txt | while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::$line"
-            done < test.txt
+            done
           fi
           exit $code
 

@@ -22,7 +22,14 @@ void main() {
   testWidgets('renders dashboard and navigates across all 5 tabs',
       (WidgetTester tester) async {
     final provider = AppStateProvider(dbHelper: DatabaseHelper.instance);
-    await tester.pumpWidget(PaisaTrackApp(providerOverride: provider));
+    await tester.runAsync(() => provider.initialize());
+
+    await tester.pumpWidget(
+      PaisaTrackApp(
+        providerOverride: provider,
+        initializeOnCreate: false,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('PaisaTrack'), findsOneWidget);
@@ -30,6 +37,10 @@ void main() {
     expect(find.text('Expenses'), findsOneWidget);
 
     await tester.tap(find.text('History'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
     await tester.pumpAndSettle();
     expect(find.text('History'), findsWidgets);
 

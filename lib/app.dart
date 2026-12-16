@@ -8,15 +8,22 @@ import 'ui/screens/main_shell.dart';
 
 class PaisaTrackApp extends StatelessWidget {
   final AppStateProvider? providerOverride;
+  final bool initializeOnCreate;
 
-  const PaisaTrackApp({super.key, this.providerOverride});
+  const PaisaTrackApp({
+    super.key,
+    this.providerOverride,
+    this.initializeOnCreate = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<AppStateProvider>(
       create: (_) {
         final provider = providerOverride ?? AppStateProvider();
-        provider.initialize();
+        if (initializeOnCreate) {
+          provider.initialize();
+        }
         return provider;
       },
       child: Consumer<AppStateProvider>(
