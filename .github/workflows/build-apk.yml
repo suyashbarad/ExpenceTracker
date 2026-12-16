@@ -64,8 +64,8 @@ jobs:
           code=$?
           cat test.txt
           if [ $code -ne 0 ]; then
-            tail -n 40 test.txt | while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error::$line"
+            grep -E "\[E\]|EXCEPTION|Expected:|Actual:|Failed|══╡" test.txt | head -n 10 | while IFS= read -r line; do
+              echo "::error::$line"
             done
           fi
           exit $code
@@ -77,7 +77,7 @@ jobs:
           code=$?
           cat build.txt
           if [ $code -ne 0 ]; then
-            tail -n 60 build.txt | while IFS= read -r line; do
+            tail -n 15 build.txt | while IFS= read -r line; do
               [ -n "$line" ] && echo "::error::$line"
             done
           fi
