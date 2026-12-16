@@ -187,6 +187,10 @@ object WidgetDataHelper {
     fun bindMediumWidget(context: Context, views: RemoteViews, metrics: WidgetMetrics) {
         views.setTextViewText(R.id.tv_month_badge, metrics.monthMediumLabel)
         views.setTextViewText(
+            R.id.tv_income,
+            formatAmount(metrics.totalIncome, metrics.currencySymbol)
+        )
+        views.setTextViewText(
             R.id.tv_expenses,
             formatAmount(metrics.totalExpenses, metrics.currencySymbol)
         )
@@ -202,39 +206,25 @@ object WidgetDataHelper {
         )
 
         if (metrics.budgetLimit != null && metrics.budgetLimit > 0 && metrics.remainingBudget != null) {
-            val rem = metrics.remainingBudget
-            views.setTextViewText(
-                R.id.tv_remaining_budget,
-                if (rem >= 0) {
-                    formatAmount(rem, metrics.currencySymbol)
-                } else {
-                    "-${formatAmount(abs(rem), metrics.currencySymbol)}"
-                }
-            )
-            views.setTextColor(
-                R.id.tv_remaining_budget,
-                context.getColor(
-                    if (rem >= 0) R.color.widget_text_primary else R.color.widget_expense
-                )
-            )
             val pct = ((metrics.totalExpenses / metrics.budgetLimit) * 100)
                 .toInt()
                 .coerceIn(0, 100)
+            views.setTextViewText(R.id.tv_budget_summary, "This month · $pct% of budget")
             views.setViewVisibility(R.id.pb_budget, View.VISIBLE)
             views.setProgressBar(R.id.pb_budget, 100, pct, false)
         } else {
-            views.setTextViewText(R.id.tv_remaining_budget, "Not set")
-            views.setTextColor(
-                R.id.tv_remaining_budget,
-                context.getColor(R.color.widget_text_secondary)
-            )
+            views.setTextViewText(R.id.tv_budget_summary, "Set a budget to track progress")
             views.setViewVisibility(R.id.pb_budget, View.INVISIBLE)
         }
 
-        attachCommonIntents(context, views)
+        attachCommonIntents(context, views, includeQuickEntry = true)
     }
 
-    private fun attachCommonIntents(context: Context, views: RemoteViews) {
+    private fun attachCommonIntents(
+        context: Context,
+        views: RemoteViews,
+        includeQuickEntry: Boolean = false
+    ) {
         views.setOnClickPendingIntent(
             R.id.widget_root,
             createLaunchIntent(context, ACTION_OPEN_APP, 100, null)
@@ -247,6 +237,18 @@ object WidgetDataHelper {
             R.id.btn_quick_income,
             createLaunchIntent(context, ACTION_QUICK_INCOME, 102, "income")
         )
+        if (includeQuickEntry) {
+            val quickExpense = createLaunchIntent(context, ACTION_QUICK_EXPENSE, 103, "expense")
+            views.setOnClickPendingIntent(R.id.btn_quick_add, quickExpense)
+            views.setOnClickPendingIntent(R.id.quick_entry_card, quickExpense)
+            views.setOnClickPendingIntent(R.id.field_amount, quickExpense)
+            views.setOnClickPendingIntent(R.id.field_category, quickExpense)
+            views.setOnClickPendingIntent(R.id.field_description, quickExpense)
+            views.setOnClickPendingIntent(
+                R.id.btn_budget_details,
+                createLaunchIntent(context, ACTION_OPEN_APP, 104, null)
+            )
+        }
     }
 
     private fun createLaunchIntent(

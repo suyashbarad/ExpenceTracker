@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">PaisaTrack</string>
     <string name="small_widget_description">Compact monthly expenses, savings, remaining budget, and quick-add shortcuts.</string>
-    <string name="medium_widget_description">Full monthly overview with expenses, savings, budget progress, and quick-add buttons.</string>
+    <string name="medium_widget_description">Monthly income, expenses, savings, budget progress, and a quick transaction launchpad.</string>
 </resources>

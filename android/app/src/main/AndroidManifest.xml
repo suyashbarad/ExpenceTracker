@@ -37,11 +37,11 @@
                 android:resource="@xml/paisatrack_small_widget_info" />
         </receiver>
 
-        <!-- Medium Home Screen Widget (4x2 resizable) -->
+        <!-- Monthly overview and quick-add home screen widget -->
         <receiver
             android:name=".widget.PaisaTrackMediumWidgetProvider"
             android:exported="true"
-            android:label="PaisaTrack Overview">
+            android:label="PaisaTrack Quick Add">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
