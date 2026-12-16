@@ -64,8 +64,8 @@ jobs:
           code=$?
           cat test.txt
           if [ $code -ne 0 ]; then
-            grep -E "\[E\]|EXCEPTION|Expected:|Actual:|Failed|══╡" test.txt | head -n 10 | while IFS= read -r line; do
-              echo "::error::$line"
+            grep -A 10 "\[E\]" test.txt | head -n 10 | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::$line"
             done
           fi
           exit $code

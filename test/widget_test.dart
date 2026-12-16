@@ -57,7 +57,7 @@ void main() {
     expect(find.text('Overall Monthly Budget'), findsOneWidget);
 
     // Open Add Transaction bottom sheet
-    await tester.tap(find.byIcon(Icons.add_rounded));
+    await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     expect(find.text('New Transaction'), findsOneWidget);
   });
