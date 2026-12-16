@@ -37,23 +37,19 @@ void main() {
     expect(find.text('Expenses'), findsOneWidget);
 
     await tester.tap(find.text('History'));
-    await tester.pump();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('History'), findsWidgets);
 
     await tester.tap(find.text('Savings'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Actual Savings'), findsOneWidget);
 
     await tester.tap(find.text('Reports'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Monthly Reports'), findsOneWidget);
 
     await tester.tap(find.text('Budgets'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Overall Monthly Budget'), findsOneWidget);
 
     // Open Add Transaction bottom sheet
